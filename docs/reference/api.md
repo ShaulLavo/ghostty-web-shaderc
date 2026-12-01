@@ -1,11 +1,11 @@
 # API
 
-The package has two entry points. `ghostty-web-shaderc` exports the compiler and everything in the runtime entry. `@ghostty-webgpu/shaderc/runtime` exports only the items that do not need the compiler. Types come from `dist/index.d.ts` and `dist/runtime.d.ts`.
+The package has two entry points. `@ghostty-webgpu/shaderc` exports the compiler and the runtime helpers. `@ghostty-webgpu/shaderc/runtime` re-exports `@ghostty-webgpu/shader-abi`, which supplies the uniform layout, packer, and vertex shaders without loading the compiler.
 
-| Entry point                       | Exports                                                                                                                                                                                                                                                          |
-| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ghostty-web-shaderc`             | `compileGhosttyShader`, `initializeShaderCompiler`, `ShaderCompileError`, and every runtime export. Types: `CompileOptions`, `InitializeShaderCompilerOptions`, `ShaderCompileErrorKind`, `ShaderDiagnostic`.                                                    |
-| `@ghostty-webgpu/shaderc/runtime` | `FULLSCREEN_VERTEX_GLSL`, `FULLSCREEN_VERTEX_WGSL`, `packShaderUniforms`, `SHADER_UNIFORM_BYTE_LENGTH`, `SHADER_UNIFORM_FIELDS`. Types: `CompiledGhosttyShader`, `ShaderUniformField`, `ShaderUniformValues`, `ShaderVector2`, `ShaderVector3`, `ShaderVector4`. |
+| Entry point                       | Exports                                                                                                                                                                                                                                                                                                            |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `@ghostty-webgpu/shaderc`         | `compileGhosttyShader`, `initializeShaderCompiler`, `ShaderCompileError`, and every runtime export. Types: `CompileOptions`, `InitializeShaderCompilerOptions`, `ShaderCompileErrorKind`, `ShaderDiagnostic`.                                                                                                      |
+| `@ghostty-webgpu/shaderc/runtime` | `FULLSCREEN_VERTEX_GLSL`, `FULLSCREEN_VERTEX_WGSL`, `packShaderUniforms`, `SHADER_SCHEMA_VERSION`, `SHADER_UNIFORM_LAYOUT`, `SHADER_UNIFORM_BYTE_LENGTH`, `SHADER_UNIFORM_FIELDS`. Types: `CompiledGhosttyShader`, `ShaderUniformField`, `ShaderUniformValues`, `ShaderVector2`, `ShaderVector3`, `ShaderVector4`. |
 
 Both entry points are ES modules with `sideEffects: false`.
 

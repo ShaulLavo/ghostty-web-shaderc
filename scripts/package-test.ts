@@ -97,9 +97,10 @@ async function verifyRuntimeOnly(consumer: string, signal: AbortSignal): Promise
   await writeFile(
     join(consumer, 'runtime-only.mjs'),
     `import { compileGhosttyShader, initializeShaderCompiler } from '@ghostty-webgpu/shaderc';
+import { packShaderUniforms as packAbiUniforms } from '@ghostty-webgpu/shader-abi';
 import { packShaderUniforms, FULLSCREEN_VERTEX_WGSL } from '@ghostty-webgpu/shaderc/runtime';
 if (typeof compileGhosttyShader !== 'function' || typeof initializeShaderCompiler !== 'function') throw new Error('Invalid lazy compiler exports');
-if (!(packShaderUniforms() instanceof ArrayBuffer) || !FULLSCREEN_VERTEX_WGSL.includes('@vertex')) throw new Error('Invalid runtime exports');
+if (packShaderUniforms !== packAbiUniforms || packShaderUniforms().byteLength !== 4496 || !FULLSCREEN_VERTEX_WGSL.includes('@vertex')) throw new Error('Invalid runtime exports');
 `,
   )
   await rename(naga, disabled)

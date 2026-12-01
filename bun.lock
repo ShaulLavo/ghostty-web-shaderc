@@ -5,6 +5,7 @@
     "": {
       "name": "ghostty-web-shaderc",
       "dependencies": {
+        "@ghostty-webgpu/shader-abi": "^0.0.1",
         "naga-wasm": "30.2.0",
       },
       "devDependencies": {
@@ -61,6 +62,8 @@
     "@emnapi/runtime": ["@emnapi/runtime@1.11.3", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA=="],
 
     "@emnapi/wasi-threads": ["@emnapi/wasi-threads@1.2.3", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-ELEBe8PsLvvJ6QMr0zLt8ffvOHW/dc1m3CEzNMg7aJUv3bMaoDtw2TXyDAwkYBuroxxuHEwhRTLJSe5sya547g=="],
+
+    "@ghostty-webgpu/shader-abi": ["@ghostty-webgpu/shader-abi@0.0.1", "", {}, "sha512-mYFKVnYd9d6kqkITdVwKt8EVV6W8z2a7w3WL/M4vb1Xlj5lnLhm9pS8SP/MaTwIleWRhKOT4GtNMQylgfJz7iQ=="],
 
     "@manypkg/find-root": ["@manypkg/find-root@3.1.0", "", { "dependencies": { "@manypkg/tools": "^2.1.0" } }, "sha512-BcSqCyKhBVZ5YkSzOiheMCV41kqAFptW6xGqYSTjkVTl9XQpr+pqHhwgGCOHQtjDCv7Is6EFyA14Sm5GVbVABA=="],
 
