@@ -64,6 +64,7 @@
     "test:showcase": "bun scripts/showcase-test.ts"
   },
   "dependencies": {
+    "@ghostty-webgpu/shader-abi": "^0.0.1",
     "naga-wasm": "30.2.0"
   },
   "devDependencies": {

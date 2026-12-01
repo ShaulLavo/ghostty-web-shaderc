@@ -1,3 +1,8 @@
+import {
+  SHADER_SCHEMA_VERSION,
+  SHADER_UNIFORM_LAYOUT,
+  type CompiledGhosttyShader,
+} from '@ghostty-webgpu/shader-abi'
 import type { GlslOutput, Module, ModuleInfo } from 'naga-wasm'
 import { ShaderCompileError } from './diagnostics.js'
 import type { ShaderDiagnostic } from './diagnostics.js'
@@ -5,7 +10,7 @@ import { getShaderCompiler } from './loader.js'
 import type { ShaderCompiler } from './loader.js'
 import { createShaderSource } from './source.js'
 import type { ShaderSource } from './source.js'
-import type { CompileOptions, CompiledGhosttyShader } from './types.js'
+import type { CompileOptions } from './types.js'
 
 function contractError(source: ShaderSource, message: string): ShaderCompileError {
   return new ShaderCompileError({ kind: 'contract', sourceName: source.sourceName, message })
@@ -252,8 +257,8 @@ export async function compileGhosttyShader(
   const wgsl = compileWgsl(compiler, webgpuSource)
   const glsl = compileGlsl(compiler, webglSource)
   return {
-    schemaVersion: 1,
-    uniformLayout: 'ghostty-v1',
+    schemaVersion: SHADER_SCHEMA_VERSION,
+    uniformLayout: SHADER_UNIFORM_LAYOUT,
     glsl: glsl.code,
     wgsl,
     entryPoint: 'main',
